@@ -19,8 +19,8 @@ export const env = {
     get GROQ_API_KEY() {
         return required('GROQ_API_KEY');
     },
-    get OPENAI_API_KEY() {
-        return required('OPENAI_API_KEY');
+    get GOOGLE_API_KEY() {
+        return required('GOOGLE_API_KEY');
     },
     get PINECONE_API_KEY() {
         return required('PINECONE_API_KEY');

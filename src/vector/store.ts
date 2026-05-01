@@ -1,4 +1,4 @@
-import { OpenAIEmbeddings } from '@langchain/openai';
+import { GoogleGenerativeAIEmbeddings } from '@langchain/google-genai';
 import { PineconeStore } from '@langchain/pinecone';
 import { Pinecone as PineconeClient } from '@pinecone-database/pinecone';
 import { env } from '../env';
@@ -6,7 +6,10 @@ import { env } from '../env';
 let storePromise: Promise<PineconeStore> | null = null;
 
 const buildStore = (): Promise<PineconeStore> => {
-    const embeddings = new OpenAIEmbeddings({ model: 'text-embedding-3-small' });
+    const embeddings = new GoogleGenerativeAIEmbeddings({
+        model: 'text-embedding-004',
+        apiKey: env.GOOGLE_API_KEY,
+    });
     const pinecone = new PineconeClient({ apiKey: env.PINECONE_API_KEY });
     const pineconeIndex = pinecone.Index(env.PINECONE_INDEX_NAME);
     return PineconeStore.fromExistingIndex(embeddings, {
