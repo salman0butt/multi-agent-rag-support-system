@@ -23,14 +23,11 @@ export const createTeamHandler = (team: Team) => async (state: State) => {
 
 export const createTeamToolRouter = (team: Team) => (state: State): string => {
     const last = state.messages.at(-1) as AIMessage | undefined;
-    return last?.tool_calls?.length ? team.toolNode : '__end__';
+    return last?.tool_calls?.length ? team.toolNode : END;
 };
 
-/**
- * Wire one team's subgraph (agent node + tool node + tool-loop edge + tool router)
- * onto an existing StateGraph builder. Encapsulates the only `as any` we need
- * because LangGraph's chained-builder generics cannot model a config-driven loop.
- */
+// `as any` is required because LangGraph's chained-builder generics cannot
+// model a config-driven loop — the runtime accepts string node names.
 export const wireTeam = <B>(builder: B, team: Team): B => {
     (builder as any)
         .addNode(team.agentNode, createTeamHandler(team))
@@ -38,7 +35,7 @@ export const wireTeam = <B>(builder: B, team: Team): B => {
         .addEdge(team.toolNode, team.agentNode)
         .addConditionalEdges(team.agentNode, createTeamToolRouter(team), {
             [team.toolNode]: team.toolNode,
-            __end__: END,
+            [END]: END,
         });
     return builder;
 };

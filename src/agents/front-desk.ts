@@ -1,5 +1,7 @@
+import { END } from '@langchain/langgraph';
 import { z } from 'zod';
 import { model } from '../model';
+import { NODES } from '../nodes';
 import {
     FRONTDESK_CATEGORIZATION_HUMAN_PROMPT,
     FRONTDESK_CATEGORIZATION_SYSTEM_PROMPT,
@@ -7,7 +9,6 @@ import {
 } from '../prompts';
 import { StateAnnotation } from '../state';
 import { TEAMS } from './teams';
-import type { Team, TeamKey } from './types';
 
 type State = typeof StateAnnotation.State;
 
@@ -38,10 +39,21 @@ export const frontDeskHandler = async (state: State) => {
     };
 };
 
-const TEAM_BY_KEY = new Map<TeamKey, Team>(TEAMS.map((t) => [t.key, t]));
-
 export const routeFromFrontDesk = (state: State): string => {
     const next = state.nextRepresentative;
-    if (!next || next === 'RESPOND') return '__end__';
-    return TEAM_BY_KEY.get(next)?.agentNode ?? '__end__';
+    if (!next || next === 'RESPOND') return END;
+    return TEAMS.find((t) => t.key === next)?.agentNode ?? END;
+};
+
+export const wireFrontDesk = <B>(builder: B): B => {
+    const routeMap: Record<string, string> = {
+        ...Object.fromEntries(TEAMS.map((t) => [t.agentNode, t.agentNode])),
+        [END]: END,
+    };
+    (builder as any).addConditionalEdges(
+        NODES.frontDesk,
+        routeFromFrontDesk,
+        routeMap,
+    );
+    return builder;
 };

@@ -1,4 +1,4 @@
-import { AIMessage, HumanMessage } from '@langchain/core/messages';
+import { AIMessage, type BaseMessage, HumanMessage } from '@langchain/core/messages';
 import { describe, expect, test } from 'bun:test';
 import { createTeamToolRouter, trimTrailingAi } from './team-factory';
 import type { Team } from './types';
@@ -10,6 +10,9 @@ const fakeTeam: Team = {
     tools: [],
     systemPrompt: '',
 };
+
+const stateWith = (messages: BaseMessage[]) =>
+    ({ messages, nextRepresentative: undefined }) as any;
 
 describe('trimTrailingAi', () => {
     test('drops the last message when it is from the assistant', () => {
@@ -35,13 +38,11 @@ describe('createTeamToolRouter', () => {
             content: '',
             tool_calls: [{ id: '1', name: 'x', args: {} }],
         });
-        const state = { messages: [ai], nextRepresentative: undefined } as any;
-        expect(route(state)).toBe('fakeTools');
+        expect(route(stateWith([ai]))).toBe('fakeTools');
     });
 
     test('ends when the last AI message has no tool_calls', () => {
         const ai = new AIMessage('done');
-        const state = { messages: [ai], nextRepresentative: undefined } as any;
-        expect(route(state)).toBe('__end__');
+        expect(route(stateWith([ai]))).toBe('__end__');
     });
 });

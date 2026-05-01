@@ -1,8 +1,8 @@
-import type { ToolNode } from '@langchain/langgraph/prebuilt';
+import type { StructuredToolInterface } from '@langchain/core/tools';
 
 export type TeamKey = 'MARKETING' | 'LEARNING';
 
-export type Tool = ConstructorParameters<typeof ToolNode>[0][number];
+export type Tool = StructuredToolInterface;
 
 export interface Team {
     key: TeamKey;

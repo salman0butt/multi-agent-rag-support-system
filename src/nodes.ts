@@ -5,5 +5,3 @@ export const NODES = {
     learningAgent: 'learningSupport',
     learningTools: 'learningTools',
 } as const;
-
-export type NodeName = (typeof NODES)[keyof typeof NODES];

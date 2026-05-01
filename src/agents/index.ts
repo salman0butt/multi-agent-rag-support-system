@@ -1,4 +1,4 @@
-export type { Team, TeamKey, Tool } from './types';
+export type { Team, TeamKey } from './types';
 export { TEAMS } from './teams';
 export {
     createTeamHandler,
@@ -7,4 +7,4 @@ export {
     trimTrailingAi,
     wireTeam,
 } from './team-factory';
-export { frontDeskHandler, routeFromFrontDesk } from './front-desk';
+export { frontDeskHandler, routeFromFrontDesk, wireFrontDesk } from './front-desk';
