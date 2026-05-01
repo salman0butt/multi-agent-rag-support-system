@@ -10,7 +10,7 @@ const required = (name: string): string => {
 
 const KEYS = [
     'GROQ_API_KEY',
-    'OPENAI_API_KEY',
+    'GOOGLE_API_KEY',
     'PINECONE_API_KEY',
     'PINECONE_INDEX_NAME',
 ] as const;
