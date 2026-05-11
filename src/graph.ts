@@ -1,4 +1,4 @@
-import { START, StateGraph } from '@langchain/langgraph';
+import { MemorySaver, START, StateGraph } from '@langchain/langgraph';
 import {
     TEAMS,
     frontDeskHandler,
@@ -18,4 +18,5 @@ for (const team of TEAMS) {
 
 wireFrontDesk(builder);
 
-export const app = builder.compile();
+export const checkpointer = new MemorySaver();
+export const app = builder.compile({ checkpointer });
